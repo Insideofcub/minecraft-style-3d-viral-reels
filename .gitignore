@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.so
+*.npy
+*.mp4
+*.m4a
+*.wav
+*.mp3
+local/
+output/
