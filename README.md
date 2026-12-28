@@ -8,7 +8,7 @@
 <h1 align="center">Minecraft Style 3D Viral Reels</h1>
 
 <p align="center">
-  Create a vertical voxel animation with your own soundtrack and timed Hindi lyrics.<br>
+  Make 3D lyric videos for Instagram Reels and YouTube Shorts with original voxel characters and animated Hindi text.<br>
   <strong>720 × 1280</strong> &nbsp; · &nbsp; <strong>30 fps</strong> &nbsp; · &nbsp; <strong>34.6 seconds</strong> &nbsp; · &nbsp; <strong>CPU rendering</strong>
 </p>
 
@@ -19,11 +19,20 @@
   <a href="#troubleshooting">Troubleshooting</a>
 </p>
 
+<p align="center">
+  <a href="CHANGELOG.md"><img alt="Scene V2.0.0" src="https://img.shields.io/badge/Scene-v2.0.0-ffb84f?style=flat-square&amp;labelColor=261b38"></a>
+  <a href="#quick-start"><img alt="Python 3.10 or newer" src="https://img.shields.io/badge/Python-3.10%2B-ffdbab?style=flat-square&amp;labelColor=261b38"></a>
+  <a href="#scene-guide"><img alt="C++17 and FFmpeg" src="https://img.shields.io/badge/C%2B%2B17-FFmpeg-ffa195?style=flat-square&amp;labelColor=261b38"></a>
+  <a href="LICENSE"><img alt="Code license MIT" src="https://img.shields.io/badge/Code-MIT-b7e6dc?style=flat-square&amp;labelColor=261b38"></a>
+</p>
+
 ## Inside the courtyard
 
 A golden feather floats between Meher and Adil. Its light follows their hands, the camera rises over a patterned courtyard, and the pair run through a gallery of lanterns. Each Hindi phrase assembles from small blocks as the camera moves.
 
 **V2 includes one editable scene with 12 shots.** Python controls the characters, lettering and camera. A C++ renderer draws every frame on the CPU, and FFmpeg encodes the final MP4. You can render the full sequence without a GPU or a video editor.
+
+**[Watch the full silent demo](https://github.com/Insideofcub/minecraft-style-3d-viral-reels/releases/download/v2.0.0/courtyard-v2.mp4)** · [Release notes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
 ## Quick start
 
@@ -107,6 +116,14 @@ The renderer trims long audio or pads short audio with silence. Loudness drives 
 
 </details>
 
+## Roadmap
+
+These ideas are open for [discussion and contributions](CONTRIBUTING.md).
+
+- Import timed lyrics from SRT files.
+- Let creators change the scene duration without editing Python.
+- Add interchangeable character outfits and a second set.
+
 ## Troubleshooting
 
 <details>
@@ -132,6 +149,6 @@ The renderer protects previous exports. Choose a fresh filename, such as `python
 
 ---
 
-Project maintained by [Insideofcub](https://github.com/Insideofcub). The repository includes no game assets, film footage or commercial soundtrack. [Noto Sans Devanagari Bold license](FONT-LICENSE).
+Original code is available under the [MIT license](LICENSE). Project maintained by [Insideofcub](https://github.com/Insideofcub). The repository includes no game assets, film footage or commercial soundtrack. [Noto Sans Devanagari Bold license](FONT-LICENSE).
 
 Independent project, unaffiliated with Mojang or Microsoft.
