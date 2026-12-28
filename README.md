@@ -1,38 +1,64 @@
-# Minecraft Style 3D Viral Reels
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="preview.jpg">
+    <img src="docs/reel.gif" width="100%" alt="Minecraft Style 3D Viral Reels. Meher and Adil follow a glowing feather through a palace at sunset, beneath animated Hindi lettering.">
+  </picture>
+</p>
 
-Render a **34.6-second vertical animation** on a CPU. A golden feather leads two characters through a palace courtyard at dusk. The camera follows their hands, rises above a patterned floor and tracks them through a lantern gallery.
+<h1 align="center">Minecraft Style 3D Viral Reels</h1>
 
-![Four frames showing the sunset, overhead courtyard, lantern gallery and reunion](preview.jpg)
+<p align="center">
+  Create a vertical voxel animation with your own soundtrack and timed Hindi lyrics.<br>
+  <strong>720 × 1280</strong> &nbsp; · &nbsp; <strong>30 fps</strong> &nbsp; · &nbsp; <strong>34.6 seconds</strong> &nbsp; · &nbsp; <strong>CPU rendering</strong>
+</p>
 
-The V2 scene has 12 camera sections, animated Hindi lettering, articulated elbows, eye and brow movement, projected shadows and a moving light. Python animates the scene. A C++ software rasterizer draws the geometry and FFmpeg encodes **720 × 1280 H.264 at 30 fps**.
+<p align="center">
+  <a href="#quick-start">Quick start</a> &nbsp; / &nbsp;
+  <a href="#music-and-lyrics">Music and lyrics</a> &nbsp; / &nbsp;
+  <a href="#scene-guide">Scene guide</a> &nbsp; / &nbsp;
+  <a href="#troubleshooting">Troubleshooting</a>
+</p>
 
-## Try it on Linux
+## Inside the courtyard
 
-Use Python 3.10 or later, a C++17 compiler, Make and FFmpeg with libx264. On Ubuntu or Debian, run these commands from the repository root.
+A golden feather floats between Meher and Adil. Its light follows their hands, the camera rises over a patterned courtyard, and the pair run through a gallery of lanterns. Each Hindi phrase assembles from small blocks as the camera moves.
+
+**V2 includes one editable scene with 12 shots.** Python controls the characters, lettering and camera. A C++ renderer draws every frame on the CPU, and FFmpeg encodes the final MP4. You can render the full sequence without a GPU or a video editor.
+
+## Quick start
+
+On **Ubuntu or Debian**, use Python 3.10 or newer. The first command installs Git, Make, a C++17 compiler, FFmpeg and Python virtual environment support.
 
 ```bash
-sudo apt install g++ make ffmpeg python3-venv
+sudo apt install git make g++ ffmpeg python3-venv
+git clone https://github.com/Insideofcub/minecraft-style-3d-viral-reels.git
+cd minecraft-style-3d-viral-reels
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 make preview
-make demo
 ```
 
-Open `output/preview.jpg` for four sample frames or `output/reel.mp4` for the silent demo. The renderer checks for RAQM in Pillow so Devanagari characters join correctly. It stops if the output path already exists. Pick a different filename for another render.
+Open `output/preview.jpg` to check the lettering and framing. Then run `make demo` for the full silent Reel.
 
-## Add your own song and text
+| What you want | Command | Output |
+| --- | --- | --- |
+| Four stills | `make preview` | `output/preview.jpg` |
+| First three seconds | `python render.py --frames 90 --output output/test.mp4` | `output/test.mp4` |
+| Full silent Reel | `make demo` | `output/reel.mp4` |
 
-Put your own music or video in the ignored `local/` directory. Copy `captions.json` there and edit the copy.
+## Music and lyrics
+
+Keep your media in `local/`. Git ignores that folder and the rendered files in `output/`.
+
+**1. Make a working copy** of the [sample captions](captions.json).
 
 ```bash
 mkdir -p local
 cp captions.json local/words.json
-# Place your licensed audio at local/song.m4a
-python render.py --audio local/song.m4a --captions local/words.json --output output/duet.mp4
 ```
 
-Each JSON row gives the first line's start time, second line's start time, first line and second line. Times are absolute seconds. Start at zero and use increasing cue times. Set the second time to zero when the second line is empty.
+**2. Time the words** in `local/words.json`. Each row holds two start times in seconds followed by the two lines of text.
 
 ```json
 [
@@ -41,13 +67,71 @@ Each JSON row gives the first line's start time, second line's start time, first
 ]
 ```
 
-The scene always runs for 1,038 frames. The audio is trimmed or padded with silence and encoded to AAC. Loudness drives approximate mouth movement. The captions and choreography are manually timed. Changing the audio alone keeps the existing words and camera timing.
+Here, **नीला अंबर** appears first. **सुनहरी शाम** joins it at 0.85 seconds. At 3.2 seconds, **साथ** replaces both lines.
 
-## Edit and test
+- Start the first row at zero. Each new row must start later than the previous one and before 34.6 seconds.
+- Use absolute times for both lines. For a single line, use `0` as the second time and `""` as the second text.
+- To leave an instrumental passage clear, add a row with two empty strings.
 
-- Change the cast, wardrobe, set geometry, feather path and camera cuts in `film.py`.
-- Change lighting and triangle drawing in `raster.cpp`, then rebuild with `make raster.so`.
-- Use `python render.py --frames 90 --output output/first-three-seconds.mp4` for a quick animation test.
-- Run `make test` to check cue validation, all 12 shot openings and the final fade.
+**3. Render with sound.** Save audio you have permission to use as `local/song.m4a`, or point `--audio` at a video with an audio track.
 
-The project contains original voxel models and sample captions. It includes no game assets, movie footage or commercial soundtrack. See [FONT-LICENSE](FONT-LICENSE) for Noto Sans Devanagari Bold. This is an independent project unaffiliated with Mojang or Microsoft.
+```bash
+python render.py --audio local/song.m4a \
+  --captions local/words.json \
+  --output output/duet.mp4
+```
+
+The renderer trims long audio or pads short audio with silence. Loudness drives approximate mouth movement. **You set the lyric timings and choreography.** Swapping the track keeps the existing camera cuts and 1,038-frame timeline.
+
+## Scene guide
+
+[![Four frames from the silent demo, from sunset to the final embrace](preview.jpg)](preview.jpg)
+
+| Start | Shot | What to experiment with |
+| --- | --- | --- |
+| 00:00 | Sunset arrival | Change the tilt and distance of the opening camera move. |
+| 00:08.88 | Overhead orbit | Adjust the rotation to reveal the courtyard pattern. |
+| 00:17.44 | Lantern gallery | Change the stride and camera height during the run. |
+| 00:31.16 | Reunion | Adjust the embrace and final pullback. |
+
+<details>
+<summary><strong>Where to edit the animation</strong></summary>
+
+| File | Controls |
+| --- | --- |
+| [film.py](film.py) | The cast, wardrobe, sets and animation. Find `cuts` for shot boundaries, `frame()` for movement and `path()` for the feather. |
+| [captions.json](captions.json) | Two-line sample captions. In `film.py`, `letters()` shapes the glyphs and `title()` animates the blocks. |
+| [raster.cpp](raster.cpp) | Triangle drawing, depth and lighting. Run `make raster.so` after editing it. |
+| [render.py](render.py) | Caption validation, audio analysis, preview sheets and MP4 export. |
+| [test_render.py](test_render.py) | Run `make test` to check cue validation, all 12 shot openings and the final fade. |
+
+</details>
+
+## Troubleshooting
+
+<details>
+<summary><strong>Hindi letters look disconnected or RAQM is missing</strong></summary>
+
+Check the active Python environment with `python -c "from PIL import features; print(features.check('raqm'))"`. The result should be `True`. If it is false, install a Pillow wheel with RAQM support in your virtual environment.
+
+</details>
+
+<details>
+<summary><strong>The renderer cannot find raster.so</strong></summary>
+
+Run `make raster.so` from the repository root. Run the Python commands from that same directory so the renderer can also find the bundled font.
+
+</details>
+
+<details>
+<summary><strong>An output file already exists</strong></summary>
+
+The renderer protects previous exports. Choose a fresh filename, such as `python render.py --output output/take-02.mp4`. For stills, use `python render.py --sheet --output output/take-02.jpg`.
+
+</details>
+
+---
+
+Project maintained by [Insideofcub](https://github.com/Insideofcub). The repository includes no game assets, film footage or commercial soundtrack. [Noto Sans Devanagari Bold license](FONT-LICENSE).
+
+Independent project, unaffiliated with Mojang or Microsoft.
