@@ -11,7 +11,7 @@ First packaged release of the V2 scene. A glowing feather leads two characters f
 
 ### Try the release
 
-Download `courtyard-v2.mp4` from the release assets to watch the silent demo. To edit it, download the source ZIP and follow the [setup guide](https://github.com/Insideofcub/minecraft-style-3d-viral-reels#quick-start) from the extracted directory, skipping the clone step.
+[Watch the silent demo](https://raw.githubusercontent.com/Insideofcub/minecraft-style-3d-viral-reels/v2.0.0/docs/courtyard-v2.mp4) or open `docs/courtyard-v2.mp4` in the source archive. To edit it, download the source ZIP and follow the [setup guide](https://github.com/Insideofcub/minecraft-style-3d-viral-reels#quick-start) from the extracted directory, skipping the clone step.
 
 ### Limitations
 

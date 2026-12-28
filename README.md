@@ -32,7 +32,7 @@ A golden feather floats between Meher and Adil. Its light follows their hands, t
 
 **V2 includes one editable scene with 12 shots.** Python controls the characters, lettering and camera. A C++ renderer draws every frame on the CPU, and FFmpeg encodes the final MP4. You can render the full sequence without a GPU or a video editor.
 
-**[Watch the full silent demo](https://github.com/Insideofcub/minecraft-style-3d-viral-reels/releases/download/v2.0.0/courtyard-v2.mp4)** · [Release notes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+**[Watch the full silent demo](https://raw.githubusercontent.com/Insideofcub/minecraft-style-3d-viral-reels/main/docs/courtyard-v2.mp4)** · [Release notes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
 ## Quick start
 
